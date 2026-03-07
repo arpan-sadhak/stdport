@@ -19,7 +19,7 @@ function ThemeApplier() {
   return null
 }
 
-// ─── Protected Route ─────────────────────────────────────────
+// ─── Protected Route ───────────────────────────────────────────
 function Protected({ children, teacherOnly = false }) {
   const { currentUser, currentRole } = useStore()
   if (!currentUser) return <Navigate to="/login" replace />
@@ -30,6 +30,7 @@ function Protected({ children, teacherOnly = false }) {
 // ─── App ─────────────────────────────────────────────────────
 export default function App() {
   const { currentUser, currentRole } = useStore()
+  
 
   return (
     <>

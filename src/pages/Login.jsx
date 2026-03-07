@@ -4,11 +4,18 @@ import { useStore } from '../store'
 import { ThemeSwitcher } from '../components/UI'
 
 export default function LoginPage() {
-  const navigate = useNavigate()
-  const { teachers, students, login, theme, setTheme } = useStore()
-  const [role, setRole] = useState('student')
-  const [username, setUsername] = useState('')
+ 
+  
+  const [username, setUsername] = useState( localStorage.getItem("IslogggedIn") === "true" ? localStorage.getItem("username") : '')
   const [password, setPassword] = useState('')
+  const [role, setRole] = useState(localStorage.getItem("IslogggedIn") === "true" ? localStorage.getItem("role") : 'student')
+  const { teachers, students, login, theme, setTheme } = useStore()
+
+  if (localStorage.getItem("IslogggedIn") === "true") {
+    login(JSON.parse(localStorage.getItem('username')), role)
+  }
+
+  const navigate = useNavigate()
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
 
@@ -23,6 +30,9 @@ export default function LoginPage() {
       const user = pool.find(u => u.username === username && u.password === password)
       if (user) {
         login(user, role)
+        localStorage.setItem('username', JSON.stringify(user));
+        localStorage.setItem("IslogggedIn", "true")
+        localStorage.setItem("role", `${role}`)
         navigate('/dashboard')
       } else {
         setError('Invalid username or password. Try a demo account below.')
@@ -37,8 +47,8 @@ export default function LoginPage() {
         {/* Logo */}
         <div className="text-center mb-6">
           <div style={{ fontSize: 56, marginBottom: 12 }}>🎓</div>
-          <h1 className="font-display gradient-text" style={{ fontSize: 36, fontWeight: 900, marginBottom: 6 }}>EduPortal</h1>
-          <p className="text-muted text-sm">Smart School Management System</p>
+          <h1 className="font-display gradient-text" style={{ fontSize: 36, fontWeight: 900, marginBottom: 6 }}>StdPort</h1>
+          <p className="text-muted text-sm">Student Management system</p>
         </div>
 
         <div className="login-card">
@@ -114,7 +124,7 @@ export default function LoginPage() {
         </div>
 
         <p className="text-center text-xs text-dim" style={{ marginTop: 20 }}>
-          EduPortal v1.0 · PWA · Works Offline
+          StdPort v1.0 · PWA · Works Offline
         </p>
       </div>
     </div>

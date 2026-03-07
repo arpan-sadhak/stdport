@@ -56,7 +56,7 @@ export default function Layout({ children, pageTitle, pageSubtitle, actions }) {
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const navigate = useNavigate()
   const location = useLocation()
-  const { currentUser, currentRole, theme, setTheme, logout } = useStore()
+  const { currentUser, currentRole, theme, setTheme, logout, login } = useStore()
 
   const nav = currentRole === 'teacher' ? TEACHER_NAV : STUDENT_NAV
 
@@ -75,7 +75,7 @@ export default function Layout({ children, pageTitle, pageSubtitle, actions }) {
         <div className="sidebar-logo">
           <div className="sidebar-logo-icon">🎓</div>
           <div className="sidebar-logo-text">
-            <h2>EduPortal</h2>
+            <h2>StdPort</h2>
             <p>{currentRole === 'teacher' ? 'Teacher Portal' : 'Student Portal'}</p>
           </div>
         </div>
@@ -113,10 +113,10 @@ export default function Layout({ children, pageTitle, pageSubtitle, actions }) {
       <div className="main-wrap">
         {/* Topbar */}
         <header className="topbar">
-          <button className="btn btn-icon" style={{ display: 'none' }} id="hamburger"
+          {/* <button className="btn btn-icon" style={{ display: 'none' }} id="hamburger"
             onClick={() => setSidebarOpen(true)}>
             ☰
-          </button>
+          </button> */}
           {/* Mobile hamburger visible via CSS */}
           <button className="btn btn-icon" style={{ flexShrink: 0 }}
             onClick={() => setSidebarOpen(v => !v)}>
@@ -129,7 +129,7 @@ export default function Layout({ children, pageTitle, pageSubtitle, actions }) {
           {actions}
           <Avatar initials={currentUser?.avatar || '?'} size="sm"
             style={{ cursor: 'pointer' }}
-            onClick={() => { navigate('/profile'); setSidebarOpen(false) }} />
+            onClick={()=>{navigate('/profile');setSidebarOpen(false);}} />
         </header>
 
         {/* Page */}

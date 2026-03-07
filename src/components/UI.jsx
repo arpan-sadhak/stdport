@@ -11,7 +11,7 @@ export function Modal({ open, onClose, title, icon, children, footer, size = '' 
 
   if (!open) return null
   return (
-    <div className="modal-backdrop" onClick={e => e.target === e.currentTarget && onClose()}>
+    <div className="modal-backdrop">
       <div className={`modal ${size}`} role="dialog" aria-modal="true">
         <div className="modal-header">
           {icon && <div className="modal-header-icon">{icon}</div>}
@@ -62,9 +62,9 @@ export function Select({ label, options = [], className = '', ...props }) {
 }
 
 // ─── Avatar ──────────────────────────────────────────────────
-export function Avatar({ initials, size = 'md', ring = false, style: s = {} }) {
+export function Avatar({ initials, size = 'md', ring = false, style: s = {}, onClick }) {
   return (
-    <div className={`avatar avatar-${size} ${ring ? 'avatar-ring' : ''}`} style={s}>
+    <div className={`avatar avatar-${size} ${ring ? 'avatar-ring' : ''}`} style={s} onClick={onClick}>
       {initials}
     </div>
   )

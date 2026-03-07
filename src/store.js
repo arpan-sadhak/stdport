@@ -117,7 +117,7 @@ export const useStore = create(
     setTheme: (t) => set(s => { s.theme = t }),
 
     // Auth actions
-    login: (user, role) => set(s => { s.currentUser = user; s.currentRole = role }),
+    login: (user, role) => set(s => { s.currentUser = user; s.currentRole = role;}),
     logout: () => set(s => { s.currentUser = null; s.currentRole = null }),
 
     // Generic CRUD

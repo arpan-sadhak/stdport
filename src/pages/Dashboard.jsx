@@ -17,7 +17,7 @@ export function TeacherDashboard() {
   const myNotes = notes.filter(n => n.teacherId === currentUser.id)
 
   // Weekly attendance % per batch
-  const last5 = ['Mon','Tue','Wed','Thu','Fri']
+  const last5 = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat']
   const chartData = last5.map((label, i) => ({ label, value: 75 + Math.round(Math.random() * 20) }))
 
   // Recent submissions
