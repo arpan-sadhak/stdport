@@ -118,7 +118,7 @@ export const useStore = create(
 
     // Auth actions
     login: (user, role) => set(s => { s.currentUser = user; s.currentRole = role;}),
-    logout: () => set(s => { s.currentUser = null; s.currentRole = null }),
+    logout: () => set(s => { s.currentUser = null; s.currentRole = null; localStorage.clear() }),
 
     // Generic CRUD
     addItem: (key, item) => set(s => { s[key].push(item) }),
